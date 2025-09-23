@@ -1,0 +1,37 @@
+body {
+  background: #f0f0f0; /* abu-abu */
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 40px;
+}
+
+.container {
+  max-width: 700px; /* lebar kertas */
+  margin: auto; /* taruh di tengah */
+  background: #fff; /* putih*/
+  padding: 20px; /* isi kertas tidak menempel pinggir */
+  border-radius: 8px; /* pojok agak melengkung */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* efek bayangan */
+  text-align: justify; /* teks lebih rapi rata kanan-kiri */
+}
+h1,
+h2 {
+  margin-top: 0;
+}
+.profile-photo {
+  text-align: center; /* semua isi div rata tengah */
+}
+
+.profile-photo img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+.motivasi {
+  text-align: center;
+  font-style: italic;
+  color: #555;
+  margin-top: 8px;
+}
