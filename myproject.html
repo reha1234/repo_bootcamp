@@ -52,6 +52,113 @@
         </div>
       </div>
     </nav>
-    <div class="container">My Project</div>
+    <section class="form-section text-center">
+      <h3 class="fw-bold mb-4">ADD MY PROJECT</h3>
+      <div class="container">
+        <form class="text-start mx-auto" style="max-width: 700px">
+          <div class="mb-3">
+            <label class="form-label">Project Name</label>
+            <input type="text" class="form-control" />
+          </div>
+
+          <div class="row mb-3">
+            <div class="col">
+              <label class="form-label">Start Date</label>
+              <input type="date" class="form-control" />
+            </div>
+            <div class="col">
+              <label class="form-label">End Date</label>
+              <input type="date" class="form-control" />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea rows="3" class="form-control"></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Technologies</label><br />
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="checkbox" /> Node Js
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="checkbox" /> Next Js
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="checkbox" /> React Js
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="checkbox" /> TypeScript
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Upload Image</label>
+            <input type="file" class="form-control" />
+          </div>
+
+          <div class="text-center">
+            <button type="button" class="btn-submit">Submit</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <h3 class="fw-bold text-center mb-4">MY PROJECT</h3>
+
+    <section class="container my-5">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card project-card shadow-sm">
+            <img src="asset/amr.jpg" class="card-img-top" alt="Project Image" />
+            <div class="card-body">
+              <a href="project.html">Smart Door System</a>
+              <p class="card-text">durasi: 7 bulan</p>
+              <p class="card-text small">
+                Pintu otomatis yang dilengkapi sensor dan sistem cerdas
+              </p>
+              <div class="d-flex justify-content-between">
+                <button class="btn-edit">Edit</button>
+                <button class="btn-delete">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card project-card shadow-sm">
+            <img src="asset/amr.jpg" class="card-img-top" alt="Project Image" />
+            <div class="card-body">
+              <a href="project.html">Autonomous Mobile Robot (AMR)</a>
+              <p class="card-text">durasi: 8 bulan</p>
+              <p class="card-text small">
+                Robot bergerak yang bisa menavigasi sendiri tanpa jalur tetap
+              </p>
+              <div class="d-flex justify-content-between">
+                <button class="btn-edit">Edit</button>
+                <button class="btn-delete">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card project-card shadow-sm">
+            <img src="asset/amr.jpg" class="card-img-top" alt="Project Image" />
+            <div class="card-body">
+              <a href="project.html">Event-Driven Notification System</a>
+              <p class="card-text">durasi: 6 bulan</p>
+              <p class="card-text small">
+                Sistem otomatis mengirim pesan/notifikasi ke pengguna
+              </p>
+              <div class="d-flex justify-content-between">
+                <button class="btn-edit">Edit</button>
+                <button class="btn-delete">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </body>
 </html>
