@@ -3,43 +3,88 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>My Projrct</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>My Project</title>
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
       rel="stylesheet"
-      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-      crossorigin="anonymous"
     />
+    <style>
+      /* ===== STYLING UTAMA ===== */
+      .project-card {
+        margin-bottom: 20px;
+        transition: transform 0.3s;
+        cursor: pointer; /* Ubah kursor jadi pointer untuk menunjukkan bisa diklik */
+      }
+      .project-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+      .btn-submit {
+        background-color: #198754;
+        color: white;
+        padding: 10px 30px;
+        border: none;
+        border-radius: 5px;
+      }
+      .btn-submit:hover {
+        background-color: #146c43;
+      }
+      .tech-badge {
+        margin-right: 5px;
+        margin-bottom: 5px;
+      }
+      .alert {
+        display: none;
+        margin-top: 10px;
+      }
+
+      /* ===== STYLING UNTUK FITUR SINGLE PAGE ===== */
+      .project-image-detail {
+        height: 400px;
+        object-fit: cover;
+        width: 100%;
+        border-radius: 10px;
+      }
+      .back-button {
+        margin-bottom: 20px;
+      }
+      .detail-card {
+        border: none;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      /* ===== KELAS UNTUK MANAGEMENT VISIBILITY SECTION ===== */
+      .page-section {
+        transition: opacity 0.3s ease; /* Animasi transisi halus */
+      }
+      .hidden {
+        display: none; /* Sembunyikan section */
+      }
+      .visible {
+        display: block; /* Tampilkan section */
+      }
+    </style>
   </head>
   <body>
+    <!-- ===== NAVIGATION BAR ===== -->
     <nav class="navbar navbar-expand-lg bg-body-tertiary">
       <div class="container-fluid">
-        <img src="" alt="" />
         <button
           class="navbar-toggler"
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbarSupportedContent"
-          aria-controls="navbarSupportedContent"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
         >
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
           <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-            <img src="asset/birdlogo.jpg" alt="logo" width="40" />
             <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="index.html"
-                >Home</a
-              >
+              <a class="nav-link active" href="index.html">Home</a>
             </li>
             <li class="nav-item">
-              <a
-                class="nav-link active"
-                aria-current="page"
-                href="myproject.html"
+              <!-- Tombol My Project untuk kembali ke list -->
+              <a class="nav-link active" href="#" onclick="showProjectList()"
                 >My Project</a
               >
             </li>
@@ -52,113 +97,638 @@
         </div>
       </div>
     </nav>
-    <section class="form-section text-center">
-      <h3 class="fw-bold mb-4">ADD MY PROJECT</h3>
-      <div class="container">
-        <form class="text-start mx-auto" style="max-width: 700px">
-          <div class="mb-3">
-            <label class="form-label">Project Name</label>
-            <input type="text" class="form-control" />
-          </div>
 
-          <div class="row mb-3">
-            <div class="col">
-              <label class="form-label">Start Date</label>
-              <input type="date" class="form-control" />
+    <!-- ===== SECTION 1: FORM DAN LIST PROJECT (DEFAULT VISIBLE) ===== -->
+    <div id="projectListSection" class="page-section">
+      <!-- Form untuk menambah/mengedit project -->
+      <section class="form-section text-center my-4">
+        <h3 class="fw-bold mb-4">ADD MY PROJECT</h3>
+        <div class="container">
+          <form
+            id="projectForm"
+            class="text-start mx-auto"
+            style="max-width: 700px"
+          >
+            <!-- Input field untuk project name -->
+            <div class="mb-3">
+              <label class="form-label">Project Name</label>
+              <input
+                type="text"
+                id="projectName"
+                class="form-control"
+                required
+              />
+              <div class="alert alert-danger mt-1" id="nameAlert">
+                Project name is required
+              </div>
             </div>
-            <div class="col">
-              <label class="form-label">End Date</label>
-              <input type="date" class="form-control" />
-            </div>
-          </div>
 
-          <div class="mb-3">
-            <label class="form-label">Description</label>
-            <textarea rows="3" class="form-control"></textarea>
-          </div>
+            <!-- Input field untuk tanggal mulai dan selesai -->
+            <div class="row mb-3">
+              <div class="col">
+                <label class="form-label">Start Date</label>
+                <input
+                  type="date"
+                  id="startDate"
+                  class="form-control"
+                  required
+                />
+                <div class="alert alert-danger mt-1" id="startDateAlert">
+                  Start date is required
+                </div>
+              </div>
+              <div class="col">
+                <label class="form-label">End Date</label>
+                <input type="date" id="endDate" class="form-control" required />
+                <div class="alert alert-danger mt-1" id="endDateAlert">
+                  End date is required
+                </div>
+              </div>
+            </div>
+            <!-- Alert untuk validasi tanggal -->
+            <div
+              class="alert alert-danger mb-3"
+              id="dateValidationAlert"
+              style="display: none"
+            >
+              End date must be after start date
+            </div>
 
-          <div class="mb-3">
-            <label class="form-label">Technologies</label><br />
-            <div class="form-check form-check-inline">
-              <input class="form-check-input" type="checkbox" /> Node Js
+            <!-- Textarea untuk deskripsi project -->
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <textarea
+                rows="3"
+                id="description"
+                class="form-control"
+                required
+              ></textarea>
+              <div class="alert alert-danger mt-1" id="descAlert">
+                Description is required
+              </div>
             </div>
-            <div class="form-check form-check-inline">
-              <input class="form-check-input" type="checkbox" /> Next Js
-            </div>
-            <div class="form-check form-check-inline">
-              <input class="form-check-input" type="checkbox" /> React Js
-            </div>
-            <div class="form-check form-check-inline">
-              <input class="form-check-input" type="checkbox" /> TypeScript
-            </div>
-          </div>
 
-          <div class="mb-3">
-            <label class="form-label">Upload Image</label>
-            <input type="file" class="form-control" />
-          </div>
+            <!-- Checkbox untuk memilih teknologi -->
+            <div class="mb-3">
+              <label class="form-label">Technologies</label><br />
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  name="tech"
+                  value="Node JS"
+                  type="checkbox"
+                />
+                Node Js
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  name="tech"
+                  value="Next JS"
+                  type="checkbox"
+                />
+                Next Js
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  name="tech"
+                  value="React JS"
+                  type="checkbox"
+                />
+                React Js
+              </div>
+              <div class="form-check form-check-inline">
+                <input
+                  class="form-check-input"
+                  name="tech"
+                  value="TypeScript"
+                  type="checkbox"
+                />
+                TypeScript
+              </div>
+              <div
+                class="alert alert-danger mt-1"
+                id="techAlert"
+                style="display: none"
+              >
+                Please select at least one technology
+              </div>
+            </div>
 
-          <div class="text-center">
-            <button type="button" class="btn-submit">Submit</button>
+            <!-- Input untuk upload gambar -->
+            <div class="mb-3">
+              <label class="form-label">Upload Image</label>
+              <input
+                type="file"
+                id="projectImg"
+                class="form-control"
+                accept="image/*"
+              />
+              <div
+                class="alert alert-danger mt-1"
+                id="imageAlert"
+                style="display: none"
+              >
+                Please upload an image
+              </div>
+            </div>
+
+            <!-- Tombol submit -->
+            <div class="text-center">
+              <button type="submit" class="btn-submit">Submit</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Section untuk menampilkan list project -->
+      <section class="projects-section my-5">
+        <div class="container">
+          <h3 class="fw-bold text-center mb-4">MY PROJECT</h3>
+          <div id="projectsList" class="row">
+            <!-- Project cards akan di-render di sini oleh JavaScript -->
           </div>
-        </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== SECTION 2: DETAIL PROJECT (HIDDEN BY DEFAULT) ===== -->
+    <div id="projectDetailSection" class="page-section hidden">
+      <div class="container my-5">
+        <!-- Tombol kembali ke list project -->
+        <div class="back-button">
+          <button class="btn btn-outline-secondary" onclick="showProjectList()">
+            ← Kembali ke List Project
+          </button>
+        </div>
+
+        <!-- Container untuk detail project -->
+        <div id="projectDetail" class="row">
+          <!-- Detail project akan di-render di sini oleh JavaScript -->
+        </div>
       </div>
-    </section>
-    <h3 class="fw-bold text-center mb-4">MY PROJECT</h3>
+    </div>
 
-    <section class="container my-5">
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="card project-card shadow-sm">
-            <img src="asset/amr.jpg" class="card-img-top" alt="Project Image" />
-            <div class="card-body">
-              <a href="project.html">Smart Door System</a>
-              <p class="card-text">durasi: 7 bulan</p>
-              <p class="card-text small">
-                Pintu otomatis yang dilengkapi sensor dan sistem cerdas
-              </p>
-              <div class="d-flex justify-content-between">
-                <button class="btn-edit">Edit</button>
-                <button class="btn-delete">Delete</button>
-              </div>
-            </div>
-          </div>
-        </div>
+    <!-- ===== JAVASCRIPT LIBRARIES ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-        <div class="col-md-4">
-          <div class="card project-card shadow-sm">
-            <img src="asset/amr.jpg" class="card-img-top" alt="Project Image" />
-            <div class="card-body">
-              <a href="project.html">Autonomous Mobile Robot (AMR)</a>
-              <p class="card-text">durasi: 8 bulan</p>
-              <p class="card-text small">
-                Robot bergerak yang bisa menavigasi sendiri tanpa jalur tetap
-              </p>
-              <div class="d-flex justify-content-between">
-                <button class="btn-edit">Edit</button>
-                <button class="btn-delete">Delete</button>
-              </div>
-            </div>
-          </div>
-        </div>
+    <!-- ===== JAVASCRIPT CUSTOM ===== -->
+    <script>
+      // ===== VARIABEL GLOBAL =====
 
-        <div class="col-md-4">
-          <div class="card project-card shadow-sm">
-            <img src="asset/amr.jpg" class="card-img-top" alt="Project Image" />
-            <div class="card-body">
-              <a href="project.html">Event-Driven Notification System</a>
-              <p class="card-text">durasi: 6 bulan</p>
-              <p class="card-text small">
-                Sistem otomatis mengirim pesan/notifikasi ke pengguna
-              </p>
-              <div class="d-flex justify-content-between">
-                <button class="btn-edit">Edit</button>
-                <button class="btn-delete">Delete</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      // Array untuk menyimpan semua project (hanya di memory)
+      let projects = [];
+
+      // Index project yang sedang diedit (null jika menambah project baru)
+      let editIndex = null;
+
+      // Index project yang sedang dilihat detailnya
+      let currentDetailIndex = null;
+
+      // ===== FUNGSI NAVIGASI =====
+
+      /**
+       * Menampilkan section list project dan menyembunyikan section detail
+       */
+      function showProjectList() {
+        // Tampilkan section list
+        document
+          .getElementById("projectListSection")
+          .classList.remove("hidden");
+        // Sembunyikan section detail
+        document.getElementById("projectDetailSection").classList.add("hidden");
+        // Aktifkan nav link My Project
+        document
+          .querySelector('nav .nav-link[href="#"]')
+          .classList.add("active");
+      }
+
+      /**
+       * Menampilkan section detail project dan menyembunyikan section list
+       * @param {number} index - Index project yang akan ditampilkan detailnya
+       */
+      function showProjectDetail(index) {
+        // Simpan index project yang dipilih
+        currentDetailIndex = index;
+        // Sembunyikan section list
+        document.getElementById("projectListSection").classList.add("hidden");
+        // Tampilkan section detail
+        document
+          .getElementById("projectDetailSection")
+          .classList.remove("hidden");
+        // Nonaktifkan nav link My Project
+        document
+          .querySelector('nav .nav-link[href="#"]')
+          .classList.remove("active");
+        // Render detail project
+        renderProjectDetail();
+      }
+
+      // ===== FUNGSI UTILITAS =====
+
+      /**
+       * Menghitung durasi antara dua tanggal
+       * @param {string} startDate - Tanggal mulai (format YYYY-MM-DD)
+       * @param {string} endDate - Tanggal selesai (format YYYY-MM-DD)
+       * @returns {string} Durasi dalam format yang mudah dibaca
+       */
+      function calculateDuration(startDate, endDate) {
+        const start = new Date(startDate);
+        const end = new Date(endDate);
+        const diffTime = Math.abs(end - start);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+        if (diffDays < 30) {
+          return `${diffDays} hari`;
+        } else if (diffDays < 365) {
+          const months = Math.floor(diffDays / 30);
+          return `${months} bulan`;
+        } else {
+          const years = Math.floor(diffDays / 365);
+          const remainingMonths = Math.floor((diffDays % 365) / 30);
+          return `${years} tahun ${
+            remainingMonths > 0 ? remainingMonths + " bulan" : ""
+          }`;
+        }
+      }
+
+      /**
+       * Memformat tanggal menjadi format Indonesia yang mudah dibaca
+       * @param {string} dateString - Tanggal dalam format string
+       * @returns {string} Tanggal yang sudah diformat
+       */
+      function formatDate(dateString) {
+        const options = { year: "numeric", month: "long", day: "numeric" };
+        return new Date(dateString).toLocaleDateString("id-ID", options);
+      }
+
+      // ===== FUNGSI RENDER =====
+
+      /**
+       * Merender list project ke dalam HTML
+       */
+      function renderProjects() {
+        const projectsList = document.getElementById("projectsList");
+        projectsList.innerHTML = "";
+
+        // Jika tidak ada project, tampilkan pesan
+        if (projects.length === 0) {
+          projectsList.innerHTML = `
+                    <div class="col-12 text-center">
+                        <p class="text-muted">Belum ada project yang ditambahkan.</p>
+                    </div>
+                `;
+          return;
+        }
+
+        // Loop melalui setiap project dan buat card
+        projects.forEach((project, index) => {
+          const duration = calculateDuration(project.start, project.end);
+
+          // Buat badge untuk teknologi
+          const techBadges = project.techs
+            .map(
+              (tech) =>
+                `<span class="badge bg-secondary tech-badge">${tech}</span>`
+            )
+            .join("");
+
+          // HTML template untuk card project
+          projectsList.innerHTML += `
+                    <div class="col-md-4">
+                        <div class="card project-card shadow-sm" onclick="showProjectDetail(${index})">
+                            <img src="${
+                              project.img ||
+                              "https://via.placeholder.com/300x200?text=No+Image"
+                            }" 
+                                 class="card-img-top" alt="Project Image" style="height: 200px; object-fit: cover;" />
+                            <div class="card-body">
+                                <h5 class="card-title">${project.name}</h5>
+                                <p class="card-text text-muted small">Durasi: ${duration}</p>
+                                <p class="card-text">${
+                                  project.desc.length > 100
+                                    ? project.desc.substring(0, 100) + "..."
+                                    : project.desc
+                                }</p>
+                                <div class="mb-2">${techBadges}</div>
+                                <div class="d-flex justify-content-between">
+                                    <!-- event.stopPropagation() mencegah event klik merambat ke parent card -->
+                                    <button class="btn btn-warning btn-sm" onclick="event.stopPropagation(); editProject(${index})">Edit</button>
+                                    <button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteProject(${index})">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+        });
+      }
+
+      /**
+       * Merender detail project yang dipilih
+       */
+      function renderProjectDetail() {
+        const projectDetail = document.getElementById("projectDetail");
+
+        // Validasi: pastikan project exists
+        if (currentDetailIndex === null || !projects[currentDetailIndex]) {
+          projectDetail.innerHTML = `
+                    <div class="col-12 text-center">
+                        <div class="alert alert-danger">
+                            Project tidak ditemukan!
+                        </div>
+                        <button class="btn btn-primary" onclick="showProjectList()">Kembali</button>
+                    </div>
+                `;
+          return;
+        }
+
+        const project = projects[currentDetailIndex];
+        const duration = calculateDuration(project.start, project.end);
+
+        // Buat badge untuk teknologi
+        const techBadges = project.techs
+          .map(
+            (tech) => `<span class="badge bg-primary tech-badge">${tech}</span>`
+          )
+          .join("");
+
+        // HTML template untuk detail project
+        projectDetail.innerHTML = `
+                <div class="col-12">
+                    <div class="card detail-card">
+                        <img src="${
+                          project.img ||
+                          "https://via.placeholder.com/800x400?text=No+Image"
+                        }" 
+                             class="project-image-detail" alt="${project.name}">
+                        <div class="card-body p-4">
+                            <h1 class="card-title mb-3">${project.name}</h1>
+                            
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <h5>📅 Durasi Project</h5>
+                                    <p class="text-muted">${duration}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>📋 Periode</h5>
+                                    <p class="text-muted">
+                                        ${formatDate(
+                                          project.start
+                                        )} - ${formatDate(project.end)}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <h5>🛠️ Teknologi yang Digunakan</h5>
+                                <div class="mt-2">${techBadges}</div>
+                            </div>
+
+                            <div class="mb-4">
+                                <h5>📝 Deskripsi Project</h5>
+                                <p class="lead">${project.desc}</p>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-warning" onclick="editProjectFromDetail()">Edit Project</button>
+                                <button class="btn btn-danger" onclick="deleteProjectFromDetail()">Hapus Project</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+      }
+
+      // ===== FUNGSI VALIDASI FORM =====
+
+      /**
+       * Validasi semua input form
+       * @returns {boolean} True jika form valid, false jika tidak
+       */
+      function validateForm() {
+        let isValid = true;
+
+        // Reset semua alert ke hidden
+        document.querySelectorAll(".alert").forEach((alert) => {
+          alert.style.display = "none";
+        });
+
+        // Validasi project name
+        const projectName = document.getElementById("projectName").value;
+        if (!projectName.trim()) {
+          document.getElementById("nameAlert").style.display = "block";
+          isValid = false;
+        }
+
+        // Validasi dates
+        const startDate = document.getElementById("startDate").value;
+        const endDate = document.getElementById("endDate").value;
+
+        if (!startDate) {
+          document.getElementById("startDateAlert").style.display = "block";
+          isValid = false;
+        }
+
+        if (!endDate) {
+          document.getElementById("endDateAlert").style.display = "block";
+          isValid = false;
+        }
+
+        // Validasi: end date harus setelah start date
+        if (startDate && endDate && new Date(startDate) > new Date(endDate)) {
+          document.getElementById("dateValidationAlert").style.display =
+            "block";
+          isValid = false;
+        }
+
+        // Validasi description
+        const description = document.getElementById("description").value;
+        if (!description.trim()) {
+          document.getElementById("descAlert").style.display = "block";
+          isValid = false;
+        }
+
+        // Validasi technologies (minimal 1 terpilih)
+        const techs = Array.from(
+          document.querySelectorAll("input[name='tech']:checked")
+        );
+        if (techs.length === 0) {
+          document.getElementById("techAlert").style.display = "block";
+          isValid = false;
+        }
+
+        return isValid;
+      }
+
+      // ===== EVENT HANDLERS =====
+
+      /**
+       * Event handler untuk form submission
+       */
+      document.addEventListener("DOMContentLoaded", function () {
+        const projectForm = document.getElementById("projectForm");
+        if (projectForm) {
+          projectForm.addEventListener("submit", function (e) {
+            e.preventDefault(); // Mencegah form submit default
+
+            // Validasi form sebelum proses
+            if (!validateForm()) {
+              return;
+            }
+
+            // Ambil nilai dari form
+            const name = document.getElementById("projectName").value;
+            const start = document.getElementById("startDate").value;
+            const end = document.getElementById("endDate").value;
+            const desc = document.getElementById("description").value;
+            const fileInput = document.getElementById("projectImg");
+            const file = fileInput.files[0];
+
+            // Ambil technologies yang dipilih
+            const techs = Array.from(
+              document.querySelectorAll("input[name='tech']:checked")
+            ).map((cb) => cb.value);
+
+            // Handle image upload jika ada file
+            if (file) {
+              const reader = new FileReader();
+              reader.onload = function (e) {
+                const imgBase64 = e.target.result;
+
+                const project = {
+                  name,
+                  start,
+                  end,
+                  desc,
+                  techs,
+                  img: imgBase64,
+                };
+
+                // Jika editIndex null, berarti tambah project baru
+                // Jika tidak, update project yang ada
+                if (editIndex === null) {
+                  projects.push(project);
+                } else {
+                  projects[editIndex] = project;
+                  editIndex = null;
+                  document.querySelector(".btn-submit").textContent = "Submit";
+                }
+
+                // Reset form dan render ulang list
+                projectForm.reset();
+                renderProjects();
+                alert(
+                  "Project berhasil " +
+                    (editIndex === null ? "ditambahkan" : "diperbarui") +
+                    "!"
+                );
+              };
+              reader.readAsDataURL(file); // Convert image ke base64
+            } else {
+              // Jika tidak ada image yang diupload
+              const project = {
+                name,
+                start,
+                end,
+                desc,
+                techs,
+                img: null,
+              };
+
+              if (editIndex === null) {
+                projects.push(project);
+              } else {
+                projects[editIndex] = project;
+                editIndex = null;
+                document.querySelector(".btn-submit").textContent = "Submit";
+              }
+
+              this.reset();
+              renderProjects();
+              alert(
+                "Project berhasil " +
+                  (editIndex === null ? "ditambahkan" : "diperbarui") +
+                  "!"
+              );
+            }
+          });
+        }
+
+        // Render projects pertama kali saat page load
+        renderProjects();
+      });
+
+      // ===== FUNGSI CRUD OPERATIONS =====
+
+      /**
+       * Mengisi form dengan data project untuk diedit
+       * @param {number} index - Index project yang akan diedit
+       */
+      function editProject(index) {
+        const project = projects[index];
+
+        // Isi form dengan data project
+        document.getElementById("projectName").value = project.name;
+        document.getElementById("startDate").value = project.start;
+        document.getElementById("endDate").value = project.end;
+        document.getElementById("description").value = project.desc;
+
+        // Check checkbox technologies yang sesuai
+        document.querySelectorAll("input[name='tech']").forEach((checkbox) => {
+          checkbox.checked = project.techs.includes(checkbox.value);
+        });
+
+        // Set edit index dan ubah text button
+        editIndex = index;
+        document.querySelector(".btn-submit").textContent = "Update Project";
+
+        // Scroll ke form section
+        document
+          .querySelector(".form-section")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      /**
+       * Edit project dari halaman detail
+       */
+      function editProjectFromDetail() {
+        if (currentDetailIndex !== null) {
+          editProject(currentDetailIndex);
+          showProjectList(); // Kembali ke list setelah set edit mode
+        }
+      }
+
+      /**
+       * Menghapus project dari list
+       * @param {number} index - Index project yang akan dihapus
+       */
+      function deleteProject(index) {
+        if (confirm("Apakah Anda yakin ingin menghapus project ini?")) {
+          projects.splice(index, 1);
+          renderProjects();
+          alert("Project berhasil dihapus!");
+
+          // Jika project yang dihapus sedang dilihat detailnya, kembali ke list
+          if (currentDetailIndex === index) {
+            showProjectList();
+          }
+        }
+      }
+
+      /**
+       * Menghapus project dari halaman detail
+       */
+      function deleteProjectFromDetail() {
+        if (currentDetailIndex !== null) {
+          if (confirm("Apakah Anda yakin ingin menghapus project ini?")) {
+            projects.splice(currentDetailIndex, 1);
+            renderProjects();
+            alert("Project berhasil dihapus!");
+            showProjectList(); // Kembali ke list setelah hapus
+          }
+        }
+      }
+    </script>
   </body>
 </html>
